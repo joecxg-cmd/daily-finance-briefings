@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-30",
+    "edition": "evening",
+    "edition_label": "晚报",
+    "weekday": "星期三",
+    "file": "2026-12-30-evening.html",
+    "headline": "A股弱势调整港股逆势收涨 跨年夜欧美盘前交投谨慎",
+    "benchmark": "截至北京时间 2026-12-30 18:00"
+  },
+  {
+    "date": "2026-12-30",
     "edition": "morning",
     "edition_label": "早报",
     "weekday": "星期三",
