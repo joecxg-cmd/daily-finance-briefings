@@ -13,16 +13,18 @@ META_PATH = ROOT / "docs" / "latest-email.json"
 
 def build_email_bodies(meta: dict, base_url: str) -> tuple[str, str]:
     date_str = meta.get("date", "")
+    edition = meta.get("edition", "morning")
+    ed_label = meta.get("edition_label", "晚报" if edition == "evening" else "早报")
     weekday = meta.get("weekday", "")
-    headline = meta.get("headline", "每日全球财经早报已更新")
-    benchmark = meta.get("benchmark", f"截至北京时间 {date_str} 09:00")
+    headline = meta.get("headline", f"每日全球财经{ed_label}已更新")
+    benchmark = meta.get("benchmark", f"截至北京时间 {date_str}")
     highlights = meta.get("highlights", []) or []
     base = base_url.rstrip("/")
-    page_url = f"{base}/?date={date_str}"
+    page_url = f"{base}/?date={date_str}&edition={edition}"
     direct_url = f"{base}/{meta.get('file', f'{date_str}-briefing.html')}"
 
     plain_lines = [
-        f"每日全球财经早报 · {date_str}（{weekday}）",
+        f"每日全球财经{ed_label} · {date_str}（{weekday}）",
         f"数据基准：{benchmark}",
         "",
         f"头版：{headline}",
@@ -44,7 +46,7 @@ def build_email_bodies(meta: dict, base_url: str) -> tuple[str, str]:
     rich = f"""<!DOCTYPE html>
 <html lang="zh-CN"><body style="margin:0;padding:24px;background:#F7F8FA;font-family:'PingFang SC','Microsoft YaHei',sans-serif;color:#0F172A;">
   <div style="max-width:640px;margin:0 auto;background:#FFFFFF;border:1px solid #DCE2EA;border-top:4px solid #163A70;padding:24px 26px;">
-    <div style="font-size:12px;color:#64748B;">每日全球财经早报 · {html.escape(date_str)}（{html.escape(weekday)}） · {html.escape(benchmark)}</div>
+    <div style="font-size:12px;color:#64748B;">每日全球财经{html.escape(ed_label)} · {html.escape(date_str)}（{html.escape(weekday)}） · {html.escape(benchmark)}</div>
     <h1 style="font-family:Georgia,'Songti SC',serif;font-size:21px;line-height:1.35;margin:10px 0 14px;color:#0F172A;">{html.escape(headline)}</h1>
     <ul style="margin:0 0 18px;padding-left:18px;font-size:13.5px;">{li_html}</ul>
     <div style="margin:20px 0 12px;">
@@ -77,7 +79,8 @@ def main() -> int:
     meta = json.loads(META_PATH.read_text(encoding="utf-8"))
     plain, rich = build_email_bodies(meta, base_url)
     msg = EmailMessage()
-    msg["Subject"] = f"【每日全球财经早报】{meta.get('date','')} | {meta.get('headline','')}"
+    ed_label = meta.get("edition_label", "晚报" if meta.get("edition") == "evening" else "早报")
+    msg["Subject"] = f"【每日全球财经{ed_label}】{meta.get('date','')} | {meta.get('headline','')}"
     msg["From"] = smtp_user
     msg["To"] = email_to
     msg.set_content(plain)

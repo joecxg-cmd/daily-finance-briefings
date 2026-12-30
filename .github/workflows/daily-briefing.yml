@@ -2,10 +2,21 @@ name: Daily Global Finance Briefing
 
 on:
   schedule:
-    # 00:55 UTC = 08:55 Beijing Time (CST / UTC+8), every day
+    # 00:55 UTC = 08:55 Beijing Time (CST / UTC+8) -> Morning Edition (早报)
     - cron: "55 0 * * *"
+    # 09:55 UTC = 17:55 Beijing Time (CST / UTC+8) -> Evening Edition (晚报)
+    - cron: "55 9 * * *"
   workflow_dispatch:
     inputs:
+      edition:
+        description: "Edition to generate (auto, morning, evening)"
+        required: false
+        type: choice
+        options:
+          - auto
+          - morning
+          - evening
+        default: auto
       send_email:
         description: "Send briefing email after publishing"
         required: false
@@ -34,11 +45,25 @@ jobs:
       - name: Install dependencies
         run: pip install --upgrade pip && pip install -r requirements.txt
 
+      - name: Determine edition
+        id: ed
+        run: |
+          if [ "${{ github.event.schedule }}" = "55 9 * * *" ]; then
+            EDITION="evening"
+          elif [ "${{ github.event.schedule }}" = "55 0 * * *" ]; then
+            EDITION="morning"
+          else
+            EDITION="${{ github.event.inputs.edition || 'auto' }}"
+          fi
+          echo "edition=${EDITION}" >> "$GITHUB_OUTPUT"
+          echo "Selected edition: ${EDITION}"
+
       - name: Generate daily briefing HTML
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
-        run: python scripts/generate_briefing.py
+          BRIEFING_EDITION: ${{ steps.ed.outputs.edition }}
+        run: python scripts/generate_briefing.py --edition "${BRIEFING_EDITION}"
 
       - name: Commit and push updated dashboard to docs/
         run: |
@@ -49,7 +74,7 @@ jobs:
             echo "No changes to commit."
           else
             DATE_CST=$(TZ=Asia/Shanghai date +%Y-%m-%d)
-            git commit -m "chore: publish daily briefing ${DATE_CST}"
+            git commit -m "chore: publish daily ${{ steps.ed.outputs.edition }} briefing ${DATE_CST}"
             git push
           fi
 

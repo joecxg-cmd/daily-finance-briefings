@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>每日全球财经早报 · 云端实时看板</title>
+  <title>每日全球财经看板 · 早报 / 晚报</title>
   <meta name="theme-color" content="#163A70" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="财经早报" />
+  <meta name="apple-mobile-web-app-title" content="财经早晚报" />
   <link rel="icon" href="favicon.ico?v=2" sizes="any" />
   <link rel="icon" type="image/svg+xml" href="icon.svg?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
@@ -14,52 +14,48 @@
   <link rel="manifest" href="site.webmanifest?v=2" />
   <style>
     :root {
-      --bar-bg: #163A70;
-      --bar-fg: #FFFFFF;
-      --bar-muted: rgba(255, 255, 255, 0.78);
-      --bar-border: rgba(255, 255, 255, 0.22);
+      --bar-bg: #163A70; --bar-fg: #FFFFFF;
+      --bar-muted: rgba(255,255,255,0.78); --bar-border: rgba(255,255,255,0.24);
       --bg: #F7F8FA;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; height: 100vh; height: 100dvh; background: var(--bg); overflow: hidden; }
-    body {
-      display: flex; flex-direction: column;
-      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    body { display: flex; flex-direction: column; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
     .portal-bar {
-      height: 44px; flex: 0 0 44px;
-      background: var(--bar-bg); color: var(--bar-fg);
+      min-height: 46px; flex: 0 0 auto; background: var(--bar-bg); color: var(--bar-fg);
       display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; padding: 0 16px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
-      font-size: 12.5px;
+      gap: 10px; padding: 6px 14px; border-bottom: 1px solid rgba(0,0,0,0.2); font-size: 12.5px;
     }
     .portal-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .portal-title {
-      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
-      font-size: 15px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
-    }
+    .portal-title { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; }
     .portal-sub { font-size: 11px; color: var(--bar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .portal-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .edition-toggle { display: inline-flex; padding: 2px; border-radius: 4px; background: rgba(255,255,255,0.12); border: 1px solid var(--bar-border); }
+    .ed-btn {
+      height: 24px; padding: 0 11px; border: none; border-radius: 3px; cursor: pointer;
+      background: transparent; color: #FFFFFF; font-size: 12px; font-weight: 600; white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .ed-btn.active { background: #FFFFFF; color: var(--bar-bg); }
+    .ed-btn:disabled { opacity: 0.36; cursor: not-allowed; }
     .date-select {
-      height: 28px; max-width: 240px; padding: 0 8px;
-      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
-      border: 1px solid var(--bar-border); border-radius: 3px;
-      font-size: 12px; cursor: pointer; outline: none;
+      height: 28px; max-width: 190px; padding: 0 8px;
+      background: rgba(255,255,255,0.12); color: #FFFFFF;
+      border: 1px solid var(--bar-border); border-radius: 3px; font-size: 12px; cursor: pointer; outline: none;
     }
     .date-select option { color: #0F172A; background: #FFFFFF; }
     .portal-link {
       height: 28px; padding: 0 10px; display: inline-flex; align-items: center;
       color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 500;
-      border: 1px solid var(--bar-border); border-radius: 3px; white-space: nowrap;
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--bar-border); border-radius: 3px; white-space: nowrap; background: rgba(255,255,255,0.08);
     }
-    .portal-link:hover { background: rgba(255, 255, 255, 0.18); }
+    .portal-link:hover { background: rgba(255,255,255,0.18); }
     .reader-frame { flex: 1 1 auto; width: 100%; border: none; background: var(--bg); }
-    @media (max-width: 680px) {
-      .portal-bar { height: auto; min-height: 44px; flex: 0 0 auto; flex-wrap: wrap; gap: 6px; padding: 7px 10px; }
+    @media (max-width: 780px) { .portal-sub, .gh-link { display: none; } }
+    @media (max-width: 640px) {
+      .portal-bar { flex-wrap: wrap; gap: 6px; padding: 7px 10px; }
+      .portal-brand { width: 100%; justify-content: space-between; }
       .portal-title { font-size: 14px; }
-      .portal-sub, .gh-link { display: none; }
       .portal-actions { width: 100%; justify-content: space-between; }
       .date-select { flex: 1 1 auto; max-width: none; }
     }
@@ -68,46 +64,70 @@
 <body>
   <header class="portal-bar">
     <div class="portal-brand">
-      <span class="portal-title">每日全球财经早报 · 云端看板</span>
-      <span class="portal-sub" id="portalMeta">历史归档 · 每日北京时间 09:00 自动发布</span>
+      <span class="portal-title">每日全球财经看板</span>
+      <div class="edition-toggle" id="editionToggle" role="tablist" aria-label="切换早报或晚报">
+        <button type="button" class="ed-btn active" data-edition="morning">早报</button>
+        <button type="button" class="ed-btn" data-edition="evening">晚报</button>
+      </div>
+      <span class="portal-sub" id="portalMeta">早报 09:00 · 晚报 18:00 自动发布</span>
     </div>
     <div class="portal-actions">
-      <select id="dateSelect" class="date-select" aria-label="选择历史早报日期">
-        <option value="2026-12-30-briefing.html">2026-12-30（星期三）</option>
+      <select id="dateSelect" class="date-select" aria-label="选择历史日期">
+        <option value="2026-12-30">2026-12-30（星期三）</option>
       </select>
-      <a id="openFull" class="portal-link" href="2026-12-30-briefing.html" target="_blank" rel="noopener">全屏独立打开</a>
+      <a id="openFull" class="portal-link" href="2026-12-30-briefing.html" target="_blank" rel="noopener">独立页</a>
       <a class="portal-link gh-link" href="https://github.com/joecxg-cmd/daily-finance-briefings" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
-  <iframe id="reader" class="reader-frame" src="2026-12-30-briefing.html" title="每日全球财经早报看板内容"></iframe>
+  <iframe id="reader" class="reader-frame" src="2026-12-30-briefing.html" title="每日全球财经看板内容"></iframe>
   <script>
     (function () {
       const sel = document.getElementById('dateSelect');
       const frame = document.getElementById('reader');
       const openFull = document.getElementById('openFull');
       const meta = document.getElementById('portalMeta');
-      function loadFile(file) {
-        if (!file) return;
-        frame.src = file;
-        openFull.href = file;
+      const edBtns = document.querySelectorAll('#editionToggle .ed-btn');
+      let allItems = [];
+      let curDate = '2026-12-30';
+      let curEd = 'morning';
+
+      function norm(it) { return it.edition || (String(it.file || '').includes('-evening.') ? 'evening' : 'morning'); }
+      function renderSelection() {
+        const forDate = allItems.filter((x) => x.date === curDate);
+        const hasM = forDate.some((x) => norm(x) === 'morning');
+        const hasE = forDate.some((x) => norm(x) === 'evening');
+        let hit = forDate.find((x) => norm(x) === curEd) || forDate[0];
+        if (hit) curEd = norm(hit);
+        edBtns.forEach((b) => {
+          const e = b.dataset.edition;
+          const avail = e === 'morning' ? hasM : hasE;
+          b.disabled = !avail && allItems.length > 0;
+          b.title = avail ? ('查看' + curDate + (e === 'morning' ? '早报' : '晚报')) : ('该日期暂无' + (e === 'morning' ? '早报' : '晚报'));
+          b.classList.toggle('active', e === curEd);
+        });
+        if (hit) {
+          frame.src = hit.file;
+          openFull.href = hit.file;
+          meta.textContent = (hit.edition_label || (curEd === 'evening' ? '晚报' : '早报')) + ' · ' + (hit.benchmark || '每日 09:00 / 18:00 自动发布');
+        }
       }
-      sel.addEventListener('change', (e) => loadFile(e.target.value));
-      fetch('manifest.json?t=' + Date.now())
-        .then((r) => r.ok ? r.json() : null)
-        .then((items) => {
-          if (!Array.isArray(items) || !items.length) return;
-          sel.innerHTML = items.map((it) =>
-            '<option value="' + it.file + '">' + it.date + (it.weekday ? '（' + it.weekday + '）' : '') + '</option>'
-          ).join('');
-          const first = items[0];
-          sel.value = first.file;
-          if (first.benchmark) meta.textContent = first.benchmark + ' · 共 ' + items.length + ' 期归档';
-          const req = new URLSearchParams(window.location.search).get('date');
-          const hit = req && items.find((x) => x.date === req);
-          if (hit) { sel.value = hit.file; loadFile(hit.file); }
-          else { loadFile(first.file); }
-        })
-        .catch(() => {});
+      edBtns.forEach((b) => b.addEventListener('click', () => { if (!b.disabled) { curEd = b.dataset.edition; renderSelection(); } }));
+      sel.addEventListener('change', (e) => { curDate = e.target.value; renderSelection(); });
+
+      fetch('manifest.json?t=' + Date.now()).then((r) => r.ok ? r.json() : null).then((items) => {
+        if (!Array.isArray(items) || !items.length) return;
+        allItems = items;
+        const dates = [];
+        items.forEach((it) => { if (!dates.some((d) => d.date === it.date)) dates.push({ date: it.date, weekday: it.weekday || '' }); });
+        sel.innerHTML = dates.map((d) => '<option value="' + d.date + '">' + d.date + (d.weekday ? '（' + d.weekday + '）' : '') + '</option>').join('');
+        const qs = new URLSearchParams(window.location.search);
+        const qDate = qs.get('date');
+        const qEd = qs.get('edition');
+        curDate = (qDate && dates.some((d) => d.date === qDate)) ? qDate : items[0].date;
+        curEd = (qEd === 'morning' || qEd === 'evening') ? qEd : norm(items.find((x) => x.date === curDate) || items[0]);
+        sel.value = curDate;
+        renderSelection();
+      }).catch(() => {});
     })();
   </script>
 </body>

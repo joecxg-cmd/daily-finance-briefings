@@ -8,14 +8,27 @@ SYSTEM_PROMPT = (
 )
 
 
-def build_user_prompt(date_str: str, weekday_str: str, live_context: str = "") -> str:
+def build_user_prompt(date_str: str, weekday_str: str, live_context: str = "", edition: str = "morning") -> str:
+    is_eve = edition == "evening"
+    ed_name = "晚报" if is_eve else "早报"
+    cutoff = "18:00" if is_eve else "09:00"
+    focus_note = (
+        "本期为【18:00 财经晚报】，请重点突出：今日 A 股 15:00 收盘复盘、今日港股 16:00 收盘与四大龙头实盘表现、"
+        "欧洲盘与美股盘前风向、日内国内外 AI 动态、大宗商品日内变化，以及今晚 20:30–次日 05:00 欧美盘核心盯盘日程与风险。"
+        if is_eve else
+        "本期为【09:00 财经早报】，请重点突出：隔夜美股三大指数与核心 AI 股收盘、美债与美联储动态、"
+        "A股与港股最新收盘及盘前重磅政策催化、国内外 AI 产业动态，以及今日全天盯盘日程与风险。"
+    )
     ctx_block = f"\n\n【今日实时采集数据（请严格据此填写行情与要闻）】\n{live_context}\n" if live_context else ""
-    return f"""请整理截至北京时间 {date_str}（{weekday_str}）09:00 的全球财经与 AI 产业早报，严格按以下 JSON 结构输出（简体中文，数值与下方实时行情保持一致）：{ctx_block}
+    return f"""请整理截至北京时间 {date_str}（{weekday_str}）{cutoff} 的全球财经与 AI 产业{ed_name}。
+{focus_note}
+严格按以下 JSON 结构输出（简体中文，数值与下方实时行情保持一致）：{ctx_block}
 
 {{
   "date": "{date_str}",
+  "edition": "{edition}",
   "weekday": "{weekday_str}",
-  "benchmark": "截至北京时间 {date_str} 09:00",
+  "benchmark": "截至北京时间 {date_str} {cutoff}",
   "issue_note": "例如：跨年周交易日 / 常规交易日 / 周末盘点",
   "headline": "25-35字投行晨报风格主标题",
   "a50_note": "例如：富时A50期指夜盘 -0.1%（或最新期指状态）",

@@ -1,6 +1,8 @@
 [
   {
     "date": "2026-12-30",
+    "edition": "morning",
+    "edition_label": "早报",
     "weekday": "星期三",
     "file": "2026-12-30-briefing.html",
     "headline": "跨年周全球市场承压震荡 AI与芯片风向再变",

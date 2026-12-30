@@ -35,7 +35,10 @@ def _titles(news: dict, *cats, limit: int = 4) -> list[dict]:
     return out
 
 
-def build_fallback_json(date_str: str, weekday_str: str, bundle: dict) -> dict:
+def build_fallback_json(date_str: str, weekday_str: str, bundle: dict, edition: str = "morning") -> dict:
+    is_eve = edition == "evening"
+    ed_label = "晚报" if is_eve else "早报"
+    ed_time = "18:00" if is_eve else "09:00"
     q = bundle.get("quotes", {})
     n = bundle.get("news", {})
     spx, dji, ixic, tnx = q.get("spx"), q.get("dji"), q.get("ixic"), q.get("us10y")
@@ -76,8 +79,9 @@ def build_fallback_json(date_str: str, weekday_str: str, bundle: dict) -> dict:
         })
 
     return {
-        "date": date_str, "weekday": weekday_str, "benchmark": f"截至北京时间 {date_str} 09:00（免费实时行情快照）",
-        "issue_note": "云端免费自动更新版",
+        "date": date_str, "edition": edition, "weekday": weekday_str,
+        "benchmark": f"截至北京时间 {date_str} {ed_time}（免费实时行情快照）",
+        "issue_note": f"云端免费{ed_label}自动更新版",
         "headline": f"标普 {_pct(spx)}、上证 {_pct(sse)}、恒科 {_pct(hstech)}，美债 10Y 报 {us10y_str}",
         "a50_note": f"美元指数 {_fmt(dxy)} ({_pct(dxy)})",
         "lead_points": [
