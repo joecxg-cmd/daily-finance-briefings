@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-31",
+    "edition": "evening",
+    "edition_label": "晚报",
+    "weekday": "星期四",
+    "file": "2026-12-31-evening.html",
+    "headline": "全球资产跨年收官：美股纳指承压下挫，A股港股蓄势震荡，AI与大宗商品迎关键变局",
+    "benchmark": "截至北京时间 2026-12-31 18:00"
+  },
+  {
     "date": "2026-12-30",
     "edition": "evening",
     "edition_label": "晚报",

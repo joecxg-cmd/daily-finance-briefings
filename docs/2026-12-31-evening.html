@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日全球财经晚报 · 2026-12-31 | 投行晚报版</title>
+  <meta name="theme-color" content="#163A70" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="财经早报" />
+  <link rel="icon" href="favicon.ico?v=2" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg?v=2" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2" />
+  <link rel="manifest" href="site.webmanifest?v=2" />
+  <style>
+:root {
+      --color-background: #F7F8FA;
+      --color-surface: #FFFFFF;
+      --color-surface-subtle: #F1F4F8;
+      --color-foreground: #0F172A;
+      --color-secondary-ink: #334155;
+      --color-muted-foreground: #64748B;
+      --color-border: #DCE2EA;
+      --color-rule-strong: #0F172A;
+      --color-primary: #163A70;
+      --color-primary-foreground: #FFFFFF;
+      --color-accent: #EAF0F8;
+      --color-accent-foreground: #163A70;
+      --color-up: #C81E1E;
+      --color-up-soft: #FEF2F2;
+      --color-down: #047857;
+      --color-down-soft: #ECFDF5;
+      --color-warn: #B45309;
+      --color-warn-soft: #FFFBEB;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    .dark {
+      --color-background: #0B111B;
+      --color-surface: #121A27;
+      --color-surface-subtle: #192334;
+      --color-foreground: #E6EDF5;
+      --color-secondary-ink: #C2CEDE;
+      --color-muted-foreground: #8B9BB2;
+      --color-border: #1F2B3D;
+      --color-rule-strong: #60A5FA;
+      --color-primary: #60A5FA;
+      --color-primary-foreground: #0B111B;
+      --color-accent: #182942;
+      --color-accent-foreground: #93C5FD;
+      --color-up: #F87171;
+      --color-up-soft: #31151B;
+      --color-down: #34D399;
+      --color-down-soft: #102A24;
+      --color-warn: #FBBF24;
+      --color-warn-soft: #2B2110;
+    }
+    .intl-colors {
+      --color-up: #047857;
+      --color-up-soft: #ECFDF5;
+      --color-down: #C81E1E;
+      --color-down-soft: #FEF2F2;
+    }
+    .dark.intl-colors {
+      --color-up: #34D399;
+      --color-up-soft: #102A24;
+      --color-down: #F87171;
+      --color-down-soft: #31151B;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--color-background);
+      color: var(--color-foreground);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    button, input { font-family: inherit; }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-serif); }
+    .hidden { display: none !important; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+    .masthead {
+      background: var(--color-surface);
+      border-top: 4px solid var(--color-rule-strong);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .masthead-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 16px; padding: 14px 0 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .brand-title { font-family: var(--font-serif); font-size: 24px; font-weight: 700; letter-spacing: 0.02em; line-height: 1.15; }
+    .brand-sub { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted-foreground); margin-top: 3px; }
+    .brand-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; font-size: 11.5px; color: var(--color-muted-foreground); }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .search-wrap { position: relative; }
+    .search-input {
+      height: 30px; width: 210px; padding: 0 10px;
+      border: 1px solid var(--color-border); border-radius: 3px;
+      background: var(--color-background); color: var(--color-foreground);
+      font-size: 12px; outline: none;
+    }
+    .search-input:focus { border-color: var(--color-primary); }
+    .search-count { font-size: 11px; color: var(--color-primary); font-weight: 600; min-width: 56px; }
+    .btn {
+      height: 30px; padding: 0 11px; border-radius: 3px; cursor: pointer;
+      font-size: 12px; font-weight: 500; border: 1px solid var(--color-border);
+      background: var(--color-surface); color: var(--color-foreground);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--color-surface-subtle); }
+    .btn-primary { background: var(--color-primary); color: var(--color-primary-foreground); border-color: var(--color-primary); }
+    .btn-primary:hover { opacity: 0.92; background: var(--color-primary); }
+    .nav-bar { display: flex; gap: 4px; overflow-x: auto; padding: 8px 0; }
+    .nav-tab {
+      border: none; background: transparent; cursor: pointer; white-space: nowrap;
+      padding: 5px 12px; font-size: 12.5px; font-weight: 500; color: var(--color-muted-foreground);
+      border-bottom: 2px solid transparent;
+    }
+    .nav-tab:hover { color: var(--color-foreground); }
+    .nav-tab.active { color: var(--color-primary); border-bottom-color: var(--color-primary); font-weight: 600; }
+    main { padding: 20px 0 40px; }
+    .stack > * + * { margin-top: 22px; }
+    .sheet {
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-radius: 2px; padding: 18px 20px;
+    }
+    .sheet-tight { padding: 14px 16px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 8px; padding-bottom: 8px; margin-bottom: 14px;
+      border-top: 2px solid var(--color-rule-strong); padding-top: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .section-title { font-family: var(--font-serif); font-size: 19px; font-weight: 700; letter-spacing: 0.01em; }
+    .section-sub { font-size: 11.5px; color: var(--color-muted-foreground); }
+    .card-title { font-size: 13.5px; font-weight: 700; color: var(--color-foreground); }
+    .card-meta { font-size: 11px; color: var(--color-muted-foreground); }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .col-4 { grid-column: span 4 / span 4; }
+    .col-5 { grid-column: span 5 / span 5; }
+    .col-7 { grid-column: span 7 / span 7; }
+    .col-8 { grid-column: span 8 / span 8; }
+    .up { color: var(--color-up); }
+    .down { color: var(--color-down); }
+    .warn-text { color: var(--color-warn); }
+    .muted { color: var(--color-muted-foreground); }
+    .badge {
+      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 2px;
+      font-size: 11px; font-weight: 600; line-height: 1.5; white-space: nowrap;
+    }
+    .badge-primary { background: var(--color-accent); color: var(--color-accent-foreground); }
+    .badge-up { background: var(--color-up-soft); color: var(--color-up); }
+    .badge-down { background: var(--color-down-soft); color: var(--color-down); }
+    .badge-warn { background: var(--color-warn-soft); color: var(--color-warn); }
+    .badge-neutral { background: var(--color-surface-subtle); color: var(--color-secondary-ink); }
+    .lead-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; align-items: stretch; }
+    .lead-headline { font-family: var(--font-serif); font-size: 22px; font-weight: 700; line-height: 1.35; margin: 8px 0 12px; color: var(--color-foreground); }
+    .lead-points { display: flex; flex-direction: column; gap: 9px; font-size: 13px; color: var(--color-secondary-ink); }
+    .lead-point { display: flex; gap: 8px; align-items: flex-start; line-height: 1.55; }
+    .gauge-panel {
+      background: var(--color-surface-subtle); border-left: 3px solid var(--color-primary);
+      padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .gauge-row { display: flex; align-items: center; gap: 12px; }
+    .spread-track { position: relative; height: 10px; background: var(--color-border); border-radius: 2px; margin: 6px 0 4px; overflow: hidden; }
+    .spread-us { position: absolute; left: 0; top: 0; bottom: 0; background: var(--color-primary); }
+    .spread-cn { position: absolute; left: 0; top: 0; bottom: 0; background: var(--color-warn); }
+    .tape-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+      background: var(--color-surface); border: 1px solid var(--color-border);
+      border-top: 2px solid var(--color-primary);
+    }
+    .tape-cell { padding: 11px 13px; border-right: 1px solid var(--color-border); }
+    .tape-cell:last-child { border-right: none; }
+    .tape-label { font-size: 11px; color: var(--color-muted-foreground); display: flex; justify-content: space-between; gap: 4px; }
+    .tape-val { font-size: 18px; font-weight: 700; margin-top: 3px; line-height: 1.2; }
+    .tape-delta { font-size: 11.5px; font-weight: 600; margin-top: 2px; }
+    .ledger { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .ledger th {
+      text-align: left; font-size: 11px; font-weight: 600; color: var(--color-muted-foreground);
+      padding: 7px 8px; background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-border);
+    }
+    .ledger td { padding: 8px 8px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
+    .ledger tr:last-child td { border-bottom: none; }
+    .ledger .tr-right { text-align: right; }
+    .bar-row {
+      display: grid; grid-template-columns: 116px 72px 1fr 64px; gap: 10px;
+      align-items: center; padding: 7px 6px; border-radius: 2px; cursor: pointer;
+      border-bottom: 1px dashed var(--color-border); transition: background 0.12s;
+    }
+    .bar-row:hover, .bar-row.selected { background: var(--color-accent); }
+    .bar-track { height: 9px; background: var(--color-surface-subtle); border-radius: 1px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--color-down); }
+    .bar-note { margin-top: 10px; padding: 10px 12px; background: var(--color-surface-subtle); border-left: 3px solid var(--color-primary); font-size: 12px; color: var(--color-secondary-ink); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill-btn {
+      padding: 4px 10px; font-size: 12px; border: 1px solid var(--color-border); border-radius: 2px;
+      background: var(--color-surface); color: var(--color-secondary-ink); cursor: pointer;
+    }
+    .pill-btn.active { background: var(--color-primary); color: var(--color-primary-foreground); border-color: var(--color-primary); font-weight: 600; }
+    details.policy-item { border: 1px solid var(--color-border); background: var(--color-surface); border-radius: 2px; }
+    details.policy-item + details.policy-item { margin-top: 8px; }
+    details.policy-item summary {
+      list-style: none; cursor: pointer; padding: 10px 13px; display: flex;
+      flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 13px;
+    }
+    details.policy-item summary::-webkit-details-marker { display: none; }
+    details.policy-item[open] summary { background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-border); }
+    .policy-body { padding: 10px 13px; font-size: 12.5px; color: var(--color-secondary-ink); line-height: 1.6; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .range-wrap { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--color-border); }
+    .range-track { position: relative; height: 8px; background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: 1px; margin: 7px 0 5px; }
+    .range-band { position: absolute; top: 0; bottom: 0; background: var(--color-accent); border-left: 2px solid var(--color-primary); border-right: 2px solid var(--color-primary); }
+    .range-dot { position: absolute; top: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-up); border: 2px solid var(--color-surface); transform: translateX(-50%); box-shadow: 0 0 0 1px var(--color-up); }
+    .range-dot.navy { background: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
+    .range-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--color-muted-foreground); }
+    .timeline-item { display: grid; grid-template-columns: 98px 92px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--color-border); align-items: start; }
+    .timeline-item:last-child { border-bottom: none; }
+    .status-live { background: var(--color-up-soft); color: var(--color-up); }
+    .status-done { background: var(--color-surface-subtle); color: var(--color-muted-foreground); }
+    .status-upcoming { background: var(--color-accent); color: var(--color-accent-foreground); }
+    .risk-item { display: flex; gap: 9px; align-items: flex-start; padding: 9px 0; border-bottom: 1px solid var(--color-border); font-size: 12.5px; color: var(--color-secondary-ink); }
+    .risk-item:last-child { border-bottom: none; }
+    .risk-item input[type="checkbox"] { margin-top: 3px; accent-color: var(--color-primary); cursor: pointer; }
+    .risk-item.checked span { text-decoration: line-through; opacity: 0.6; }
+    .search-dim { opacity: 0.22; transition: opacity 0.15s; }
+    .search-hit { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+    .footer { border-top: 2px solid var(--color-rule-strong); padding-top: 12px; font-size: 11.5px; color: var(--color-muted-foreground); line-height: 1.65; }
+    @media (max-width: 980px) {
+      .lead-grid, .grid-12 { grid-template-columns: 1fr; }
+      .col-4, .col-5, .col-7, .col-8 { grid-column: auto; }
+      .tape-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tape-cell:nth-child(3n) { border-right: none; }
+      .tape-cell:nth-child(-n+3) { border-bottom: 1px solid var(--color-border); }
+    }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    .grid > *, .lead-grid > *, .tape-grid > *, .sheet, .col-4, .col-5, .col-7, .col-8, .lead-point > span:last-child { min-width: 0; max-width: 100%; }
+    .lead-point > span:last-child { flex: 1; overflow-wrap: anywhere; }
+    .ledger { width: 100%; table-layout: auto; }
+    .ledger th, .ledger td { overflow-wrap: anywhere; word-break: break-word; }
+    .badge { white-space: normal; word-break: break-word; max-width: 100%; }
+    .brand-meta, .brand-sub, .lead-headline, .section-title, .card-title, .policy-body, .bar-note { overflow-wrap: anywhere; }
+    @media (max-width: 768px) {
+      .masthead { position: static; }
+      .masthead-top { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px 0 10px; }
+      .container { padding: 0 12px; }
+      main { padding: 14px 0 32px; }
+      .stack > * + * { margin-top: 14px; }
+      .sheet, .sheet-tight { padding: 13px 12px; }
+      .brand-title { font-size: 20px; }
+      .brand-sub { font-size: 9.5px; letter-spacing: 0.08em; }
+      .toolbar { width: 100%; gap: 6px; }
+      .search-input { width: 100%; flex: 1 1 100%; height: 34px; font-size: 13px; }
+      .search-count:empty { display: none; }
+      .toolbar .btn { flex: 1 1 0; height: 32px; padding: 0 6px; font-size: 12px; text-align: center; }
+      .nav-bar { -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 2px; padding: 6px 0; }
+      .nav-bar::-webkit-scrollbar { display: none; }
+      .nav-tab { padding: 7px 10px; font-size: 12.5px; flex-shrink: 0; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .tape-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tape-cell { padding: 9px 10px; }
+      .tape-val { font-size: 16px; }
+      .tape-cell:nth-child(3n) { border-right: 1px solid var(--color-border); }
+      .tape-cell:nth-child(2n) { border-right: none; }
+      .tape-cell:nth-child(-n+4) { border-bottom: 1px solid var(--color-border); }
+      .lead-headline { font-size: 18px; line-height: 1.38; margin: 6px 0 10px; }
+      .section-head { padding-top: 8px; margin-bottom: 10px; }
+      .section-title { font-size: 16.5px; line-height: 1.35; }
+      .gauge-panel { padding: 12px; }
+      .gauge-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .ledger { font-size: 12px; }
+      .ledger th, .ledger td { padding: 6px 5px; }
+      .bar-row { grid-template-columns: 88px 58px 1fr 50px; gap: 6px; font-size: 11.5px; padding: 7px 4px; }
+      .range-labels { flex-wrap: wrap; gap: 2px 8px; font-size: 10.5px; }
+      details.policy-item summary { font-size: 12.5px; padding: 9px 10px; }
+      .policy-body { padding: 9px 10px; font-size: 12px; }
+      .timeline-item { grid-template-columns: auto 1fr; gap: 6px 8px; }
+      .timeline-item > div:last-child { grid-column: 1 / -1; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .masthead { position: static; }
+      body { background: #fff; font-size: 11.5px; }
+      .sheet { break-inside: avoid; }
+    }
+
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="container">
+      <div class="masthead-top">
+        <div>
+          <h1 class="brand-title">每日全球财经晚报</h1>
+          <div class="brand-sub">Global Financial Evening Research Briefing · 18:00 Close Edition</div>
+          <div class="brand-meta num">
+            <span class="badge badge-warn">晚报 · 18:00</span>
+            <span class="badge badge-primary">2026-12-31 · 星期四</span>
+            <span>数据基准：截至北京时间 2026-12-31 18:00</span>
+            <span>2026跨年夜盘点 / 全球资产收官交易日</span>
+          </div>
+        </div>
+        <div class="toolbar no-print">
+          <input id="searchInput" class="search-input" type="search" placeholder="筛选标的 / 政策 / 关键词…" />
+          <span id="searchCount" class="search-count"></span>
+          <button id="colorToggle" type="button" class="btn">红涨绿跌</button>
+          <button id="themeToggle" type="button" class="btn">深色终端</button>
+          <button id="printBtn" type="button" class="btn btn-primary">打印 / PDF</button>
+        </div>
+      </div>
+      <nav class="nav-bar no-print" id="sectionNav">
+        <button data-filter="all" class="nav-tab active">全部版面</button>
+        <button data-filter="us" class="nav-tab">一、美国市场</button>
+        <button data-filter="cn" class="nav-tab">二、国内市场</button>
+        <button data-filter="hk" class="nav-tab">三、港股科技</button>
+        <button data-filter="ai" class="nav-tab">四、AI 产业动态</button>
+        <button data-filter="global" class="nav-tab">五、全球宏观</button>
+        <button data-filter="watch" class="nav-tab">六、盯盘与风控</button>
+      </nav>
+    </div>
+  </header>
+  <main class="container stack">
+    <section class="sheet" data-searchable>
+      <div class="lead-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-primary">头版核心研判</span>
+            <span class="badge badge-neutral num">富时A50期指维持稳定，A股年终收官红盘报收</span>
+            <span class="card-meta">第 2026-12-31 期 · 跨市场晨会纪要</span>
+          </div>
+          <h2 class="lead-headline">全球资产跨年收官：美股纳指承压下挫，A股港股蓄势震荡，AI与大宗商品迎关键变局</h2>
+          <div class="lead-points"><div class="lead-point"><span class="badge badge-down">海外承压</span><span>美股三大指数集体收跌，道指跌0.71%，标普500跌0.61%，纳斯达克跌0.66%，美债收益率高位震荡。</span></div><div class="lead-point"><span class="badge badge-up">国内托底</span><span>A股年终收官，上证指数收盘报3583.57（+0.59%），深证成指报10324.18（+0.06%），恒生指数涨1.01%报22723.81。</span></div><div class="lead-point"><span class="badge badge-warn">跨年风控</span><span>大宗商品日内普跌，布伦特原油跌2.61%至$84.90，COMEX黄金跌0.97%至$3529.76，美元指数震荡上行报106.98。</span></div></div>
+        </div>
+        <div class="gauge-panel">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span class="card-title">美联储未来利率路径预期</span>
+              <span class="card-meta">CME FedWatch</span>
+            </div>
+            <div class="gauge-row">
+              <svg width="118" height="70" viewBox="0 0 120 72" aria-label="利率预期概率50%">
+                <path d="M 14 60 A 46 46 0 0 1 106 60" fill="none" stroke="var(--color-border)" stroke-width="11" stroke-linecap="butt" />
+                <path d="M 14 60 A 46 46 0 0 1 60.0 14.0" fill="none" stroke="var(--color-primary)" stroke-width="11" stroke-linecap="butt" />
+                <text x="60" y="54" text-anchor="middle" fill="var(--color-foreground)" font-size="22" font-weight="700" font-family="var(--font-mono)">50%</text>
+                <text x="60" y="68" text-anchor="middle" fill="var(--color-muted-foreground)" font-size="9.5">维持高利率或小幅降息分歧持续</text>
+              </svg>
+              <div style="font-size:12px;color:var(--color-secondary-ink);line-height:1.5;">
+                <div>当前联邦基金利率区间：<strong class="num">4.00%–4.25%</strong></div>
+                <div class="muted" style="font-size:11px;margin-top:3px;">特朗普称美联储为美国‘最危险敌人’并呼吁降息，市场静待最新会议纪要指引。</div>
+              </div>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--color-border);padding-top:10px;">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+              <span style="font-weight:600;">中美 10Y 国债利差</span>
+              <span class="mono num" style="font-weight:700;color:var(--color-primary);">约 -352 bp</span>
+            </div>
+            <div class="spread-track"><div class="spread-us" style="width:84%;"></div><div class="spread-cn" style="width:26%;"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--color-muted-foreground);" class="num">
+              <span>中国 10Y：<strong style="color:var(--color-warn);">1.54%</strong>（1.52%–1.54%）</span>
+              <span>美国 10Y：<strong style="color:var(--color-primary);">5.06%</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="tape-grid num" data-searchable><div class="tape-cell"><div class="tape-label"><span>标普 500</span><span>12-30</span></div><div class="tape-val">7,348.25</div><div class="tape-delta down">-0.61%</div></div><div class="tape-cell"><div class="tape-label"><span>纳斯达克</span><span>12-30</span></div><div class="tape-val">24,771.66</div><div class="tape-delta down">-0.66%</div></div><div class="tape-cell"><div class="tape-label"><span>上证指数</span><span>12-30</span></div><div class="tape-val">3,583.57</div><div class="tape-delta up">+0.59%</div></div><div class="tape-cell"><div class="tape-label"><span>恒生科技</span><span>12-30</span></div><div class="tape-val">3,525.40</div><div class="tape-delta up">+0.37%</div></div><div class="tape-cell"><div class="tape-label"><span>美元指数</span><span>12-31</span></div><div class="tape-val">106.98</div><div class="tape-delta up">+0.17%</div></div><div class="tape-cell"><div class="tape-label"><span>现货黄金</span><span>12-31</span></div><div class="tape-val">$3,529.76</div><div class="tape-delta down">-0.97%</div></div></section>
+    <section id="sec-us" data-section="us" class="brief-section">
+      <div class="section-head"><h2 class="section-title">一、美国市场 · 纳指震荡回落与利率担忧</h2><span class="section-sub num">时间基准：美东最近交易日收盘（北京时间 12-30 05:00）</span></div>
+      <div class="grid grid-12">
+        <div class="col-5" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="sheet sheet-tight" data-searchable>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 class="card-title">隔夜美股三大指数收盘</h3><span class="badge badge-down">科技股集体承压</span></div>
+            <table class="ledger num"><thead><tr><th>指数名称</th><th class="tr-right">收盘点位</th><th class="tr-right">涨跌额</th><th class="tr-right">涨跌幅</th></tr></thead><tbody><tr><td><strong>道琼斯工业</strong> <span class="mono muted" style="font-size:11px;">DJI</span></td><td class="tr-right"><strong>50,095.96</strong></td><td class="tr-right down">-359.98</td><td class="tr-right"><span class="badge badge-down">-0.71%</span></td></tr><tr><td><strong>标普 500</strong> <span class="mono muted" style="font-size:11px;">SPX</span></td><td class="tr-right"><strong>7,348.25</strong></td><td class="tr-right down">-45.15</td><td class="tr-right"><span class="badge badge-down">-0.61%</span></td></tr><tr><td><strong>纳斯达克综合</strong> <span class="mono muted" style="font-size:11px;">IXIC</span></td><td class="tr-right"><strong>24,771.66</strong></td><td class="tr-right down">-164.67</td><td class="tr-right"><span class="badge badge-down">-0.66%</span></td></tr></tbody></table>
+          </div>
+          <div class="sheet sheet-tight" data-searchable><h3 class="card-title" style="margin-bottom:10px;">美债收益率、美联储与隔夜扰动</h3><ul style="display:flex;flex-direction:column;gap:9px;font-size:12.5px;color:var(--color-secondary-ink);line-height:1.58;"><li><strong style="color:var(--color-foreground);">长端美债：</strong>10年期美债收益率维持在5%上方高位，弱于预期的国债拍卖持续加剧市场对高利率环境的担忧。</li><li><strong style="color:var(--color-foreground);">美联储政策：</strong>特朗普公开指责美联储政策对经济构成风险并呼吁大幅降息，市场密切关注美联储最新会议纪要。</li><li><strong style="color:var(--color-foreground);">板块与扰动：</strong>AI板块遭遇集体抛压，英伟达跌2.25%，Meta跌2.17%，美光科技跌1.62%，市场风格在跨年前夕趋于保守。</li></ul></div>
+        </div>
+        <div class="col-7 sheet sheet-tight" data-searchable>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div><h3 class="card-title">核心 AI 与科技权重股收盘对比</h3><span class="card-meta">点击任意条目查看催化逻辑 · 英伟达收报 $136.96，微软收报 $462.94</span></div>
+            <div class="pill-group no-print" id="usSortBtns"><button data-sort="chg" class="pill-btn active">按跌幅排序</button><button data-sort="price" class="pill-btn">按股价排序</button></div>
+          </div>
+          <div id="usTechChart"></div>
+          <div id="usTechNote" class="bar-note">点击上方任意股票行查看今日核心催化与异动点评。</div>
+        </div>
+      </div>
+    </section>
+    <section id="sec-cn" data-section="cn" class="brief-section">
+      <div class="section-head"><h2 class="section-title">二、国内市场 · A股放量收官与政策预期</h2><span class="section-sub num">时间基准：最近交易日收盘（北京时间 2026-12-30 15:00）</span></div>
+      <div class="grid grid-12">
+        <div class="col-5" style="display:flex;flex-direction:column;gap:16px;">
+          <div class="sheet sheet-tight" data-searchable>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 class="card-title">A股三大指数与盘面宽度</h3><span class="badge badge-up num">超 3,400 股上涨</span></div>
+            <table class="ledger num"><thead><tr><th>指数</th><th class="tr-right">最新收盘</th><th class="tr-right">涨跌幅</th></tr></thead><tbody><tr><td><strong>上证指数</strong></td><td class="tr-right"><strong>3,583.57</strong></td><td class="tr-right"><span class="badge badge-up">+0.59%</span></td></tr><tr><td><strong>深证成指</strong></td><td class="tr-right"><strong>10,324.18</strong></td><td class="tr-right"><span class="badge badge-up">+0.06%</span></td></tr><tr><td><strong>创业板指</strong></td><td class="tr-right"><strong>2,195.34</strong></td><td class="tr-right"><span class="badge badge-down">-0.19%</span></td></tr><tr><td class="muted">两市成交额</td><td colspan="2" class="tr-right"><strong>约 1.25 万亿元</strong> <span class="muted">（跨年前夕市场交投活跃）</span></td></tr></tbody></table>
+            <div class="grid grid-2" style="margin-top:10px;gap:8px;font-size:11.5px;">
+              <div style="padding:8px 10px;background:var(--color-up-soft);border-radius:2px;"><div class="up" style="font-weight:700;">领涨主线</div><div style="margin-top:2px;color:var(--color-secondary-ink);">计算机 · 通信 · 汽车智驾</div></div>
+              <div style="padding:8px 10px;background:var(--color-down-soft);border-radius:2px;"><div class="down" style="font-weight:700;">领跌板块</div><div style="margin-top:2px;color:var(--color-secondary-ink);">电池 · 煤炭</div></div>
+            </div>
+          </div>
+          <div class="sheet sheet-tight" data-searchable><h3 class="card-title" style="margin-bottom:10px;">汇率、国债与央行流动性</h3><div class="grid grid-3 num" style="gap:8px;text-align:center;"><div style="border:1px solid var(--color-border);padding:9px 6px;border-radius:2px;"><div class="card-meta">离岸人民币</div><div style="font-size:16px;font-weight:700;margin-top:2px;">6.6624</div><div class="up" style="font-size:11px;">-0.0084 (-0.13%)</div></div><div style="border:1px solid var(--color-border);padding:9px 6px;border-radius:2px;"><div class="card-meta">中国 10Y 国债</div><div style="font-size:16px;font-weight:700;margin-top:2px;">1.54%</div><div class="muted" style="font-size:11px;">1.52%–1.54%</div></div><div style="border:1px solid var(--color-border);padding:9px 6px;border-radius:2px;"><div class="card-meta">逆回购操作</div><div style="font-size:16px;font-weight:700;margin-top:2px;">常态化</div><div class="muted" style="font-size:11px;">流动性合理充裕</div></div></div></div>
+        </div>
+        <div class="col-7 sheet sheet-tight" data-searchable>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;"><div><h3 class="card-title">盘前重磅政策与行业催化</h3><span class="card-meta">点击标题可展开/收起细则及板块映射</span></div><button id="togglePoliciesBtn" type="button" class="btn no-print">全部折叠</button></div>
+          <details class="policy-item" open><summary><span>1. 工信部披露前11个月移动互联网流量大增</span><span class="badge badge-up">产业数据</span></summary><div class="policy-body">工信部数据显示我国今年前11个月移动互联网流量同比增长16.7%达4187亿GB，数字基础设施底座持续夯实。<div class="tag-row"><span class="badge badge-neutral">数字经济</span><span class="badge badge-neutral">通信</span></div></div></details><details class="policy-item" open><summary><span>2. 国产大模型加速推进国产芯片适配</span><span class="badge badge-up">自主可控</span></summary><div class="policy-body">智谱等国产大模型企业正密集推进与华为昇腾等国产芯片的适配工作，生态抱团挑战英伟达壁垒步入快车道。<div class="tag-row"><span class="badge badge-neutral">AI芯片</span><span class="badge badge-neutral">大模型</span></div></div></details><details class="policy-item" open><summary><span>3. 央行与外汇局保持稳健货币政策基调</span><span class="badge badge-neutral">流动性</span></summary><div class="policy-body">跨年之际银行间资金面平稳，离岸人民币汇率稳健交投于6.66附近，展现较强韧性。<div class="tag-row"><span class="badge badge-neutral">宏观流动性</span><span class="badge badge-neutral">人民币</span></div></div></details><details class="policy-item"><summary><span>4. 智能汽车与具身智能产业迎来政策与资本共振</span><span class="badge badge-up">前沿产业</span></summary><div class="policy-body">小鹏汽车等龙头企业加速布局人形机器人，行业普遍预期人形机器人商业化前景将逐渐超越传统汽车制造。<div class="tag-row"><span class="badge badge-neutral">人形机器人</span><span class="badge badge-neutral">智能汽车</span></div></div></details>
+        </div>
+      </div>
+    </section>
+    <section id="sec-hk" data-section="hk" class="brief-section">
+      <div class="section-head"><h2 class="section-title">三、港股科技板块 · 恒指收涨与龙头表现</h2><span class="section-sub num">时间基准：港股最近交易日收盘（北京时间 2026-12-30 16:00）</span></div>
+      <div class="grid grid-3 num" style="margin-bottom:14px;"><div class="sheet sheet-tight" data-searchable><div class="card-meta">恒生指数 (HSI)</div><div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;"><span style="font-size:20px;font-weight:700;">22,723.81</span><span class="badge badge-up">+1.01%</span></div></div><div class="sheet sheet-tight" data-searchable><div class="card-meta">恒生科技指数 (HSTECH)</div><div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;"><span style="font-size:20px;font-weight:700;">3,525.40</span><span class="badge badge-up">+0.37%</span></div></div><div class="sheet sheet-tight" data-searchable><div class="card-meta">南向资金净流向</div><div style="margin-top:4px;display:flex;align-items:baseline;gap:8px;"><span style="font-size:20px;font-weight:700;">持续流入</span><span class="badge badge-up">净买入</span></div></div></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;" class="no-print">
+        <div class="pill-group" id="hkFilterBtns"><span class="card-meta" style="margin-right:2px;">标的筛选：</span><button data-hk="all" class="pill-btn active">全部 4 家</button><button data-hk="00700" class="pill-btn">腾讯 00700</button><button data-hk="03690" class="pill-btn">美团 03690</button><button data-hk="09868" class="pill-btn">小鹏 09868</button><button data-hk="09988" class="pill-btn">阿里 09988</button></div>
+        <button id="hkViewToggle" type="button" class="btn">切换：横向对比表格</button>
+      </div>
+      <div id="hkCardsView" class="grid grid-2"><article class="sheet sheet-tight hk-card" data-hk-card="00700" data-searchable>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--color-border);padding-bottom:9px;">
+            <div><h3 style="font-size:15px;font-weight:700;">腾讯控股 <span class="mono muted" style="font-size:11.5px;font-weight:500;">00700.HK</span></h3><div class="card-meta">游戏与AI生态驱动</div></div>
+            <div style="text-align:right;" class="num"><div style="font-size:18px;font-weight:700;">352.80 <span style="font-size:11px;font-weight:500;">HKD</span></div><span class="badge badge-up">+1.32%</span></div>
+          </div>
+          <div style="margin-top:10px;font-size:12.5px;color:var(--color-secondary-ink);display:flex;flex-direction:column;gap:6px;">
+            <div><strong style="color:var(--color-foreground);">最新财报：</strong>主营业务稳健，混元大模型持续赋能业务矩阵</div>
+            <div><strong style="color:var(--color-foreground);">最新公告/催化：</strong>宣布游戏《矩阵：零日危机》将于2027年3月停运，聚焦核心精简研发</div>
+            <div><strong style="color:var(--color-primary);">机构观点：</strong>机构看好其社交与游戏基本盘防守能力</div>
+          </div>
+          <div class="range-wrap num">
+            <div class="range-labels"><span>现价 352.80</span><span>目标价 450–520 HKD <strong class="up">(+27%~+47%)</strong></span></div>
+            <div class="range-track"><div class="range-band" style="left:57.7%;width:26.9%;"></div><div class="range-dot navy" style="left:20.3%;"></div></div>
+            <div class="range-labels"><span>300</span><span>标尺参考（HKD）</span><span>560</span></div>
+          </div>
+        </article><article class="sheet sheet-tight hk-card" data-hk-card="03690" data-searchable>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--color-border);padding-bottom:9px;">
+            <div><h3 style="font-size:15px;font-weight:700;">美团-W <span class="mono muted" style="font-size:11.5px;font-weight:500;">03690.HK</span></h3><div class="card-meta">本地生活龙头抗跌</div></div>
+            <div style="text-align:right;" class="num"><div style="font-size:18px;font-weight:700;">69.75 <span style="font-size:11px;font-weight:500;">HKD</span></div><span class="badge badge-up">+1.38%</span></div>
+          </div>
+          <div style="margin-top:10px;font-size:12.5px;color:var(--color-secondary-ink);display:flex;flex-direction:column;gap:6px;">
+            <div><strong style="color:var(--color-foreground);">最新财报：</strong>核心本地商业壁垒稳固，即时零售需求旺盛</div>
+            <div><strong style="color:var(--color-foreground);">最新公告/催化：</strong>持续优化即时配送算法与AI自动化调度系统</div>
+            <div><strong style="color:var(--color-primary);">机构观点：</strong>头部投行维持买入评级</div>
+          </div>
+          <div class="range-wrap num">
+            <div class="range-labels"><span>现价 69.75</span><span>目标价 105–138 HKD <strong class="up">(+50%~+97%)</strong></span></div>
+            <div class="range-track"><div class="range-band" style="left:52.4%;width:31.4%;"></div><div class="range-dot navy" style="left:18.8%;"></div></div>
+            <div class="range-labels"><span>50</span><span>标尺参考（HKD）</span><span>155</span></div>
+          </div>
+        </article><article class="sheet sheet-tight hk-card" data-hk-card="09868" data-searchable>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--color-border);padding-bottom:9px;">
+            <div><h3 style="font-size:15px;font-weight:700;">小鹏汽车-W <span class="mono muted" style="font-size:11.5px;font-weight:500;">09868.HK</span></h3><div class="card-meta">智驾与人形机器人双轮驱动</div></div>
+            <div style="text-align:right;" class="num"><div style="font-size:18px;font-weight:700;">37.00 <span style="font-size:11px;font-weight:500;">HKD</span></div><span class="badge badge-up">+2.61%</span></div>
+          </div>
+          <div style="margin-top:10px;font-size:12.5px;color:var(--color-secondary-ink);display:flex;flex-direction:column;gap:6px;">
+            <div><strong style="color:var(--color-foreground);">最新财报：</strong>G6/G9等车型海外交付放量，智驾渗透率领先</div>
+            <div><strong style="color:var(--color-foreground);">最新公告/催化：</strong>CEO表态称人形机器人未来利润率有望超越汽车制造</div>
+            <div><strong style="color:var(--color-primary);">机构观点：</strong>估值向科技成长股重估</div>
+          </div>
+          <div class="range-wrap num">
+            <div class="range-labels"><span>现价 37.00</span><span>目标价 50–80+ HKD <strong class="up">(+35%~+116%)</strong></span></div>
+            <div class="range-track"><div class="range-band" style="left:38.5%;width:46.2%;"></div><div class="range-dot navy" style="left:18.5%;"></div></div>
+            <div class="range-labels"><span>25</span><span>标尺参考（HKD）</span><span>90</span></div>
+          </div>
+        </article><article class="sheet sheet-tight hk-card" data-hk-card="09988" data-searchable>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--color-border);padding-bottom:9px;">
+            <div><h3 style="font-size:15px;font-weight:700;">阿里巴巴-W <span class="mono muted" style="font-size:11.5px;font-weight:500;">09988.HK</span></h3><div class="card-meta">电商出海与云计算协同</div></div>
+            <div style="text-align:right;" class="num"><div style="font-size:18px;font-weight:700;">81.60 <span style="font-size:11px;font-weight:500;">HKD</span></div><span class="badge badge-up">+0.87%</span></div>
+          </div>
+          <div style="margin-top:10px;font-size:12.5px;color:var(--color-secondary-ink);display:flex;flex-direction:column;gap:6px;">
+            <div><strong style="color:var(--color-foreground);">最新财报：</strong>云业务与AI大模型深度融合，国际数字商业保持高速</div>
+            <div><strong style="color:var(--color-foreground);">最新公告/催化：</strong>持续推进组织架构与核心业务协同增效</div>
+            <div><strong style="color:var(--color-primary);">机构观点：</strong>花旗等机构维持高度关注</div>
+          </div>
+          <div class="range-wrap num">
+            <div class="range-labels"><span>现价 81.60</span><span>目标价 花旗 189.00 HKD <strong class="up">(+83%~+132%)</strong></span></div>
+            <div class="range-track"><div class="range-band" style="left:60.0%;width:26.7%;"></div><div class="range-dot navy" style="left:14.4%;"></div></div>
+            <div class="range-labels"><span>60</span><span>标尺参考（HKD）</span><span>210</span></div>
+          </div>
+        </article></div>
+      <div id="hkTableView" class="sheet sheet-tight hidden" style="overflow-x:auto;" data-searchable><table class="ledger num"><thead><tr><th>公司 / 代码</th><th class="tr-right">收盘</th><th class="tr-right">日涨跌</th><th>最新营收</th><th>核心利润 / 指引</th><th>最新催化</th><th>机构目标价</th></tr></thead><tbody><tr><td><strong>腾讯控股</strong><br/><span class="mono muted">00700.HK</span></td><td class="tr-right">352.80</td><td class="tr-right up">+1.32%</td><td>稳健增长</td><td>利润率持续优化</td><td>AI商业化落地</td><td>450–520 HKD</td></tr><tr><td><strong>美团-W</strong><br/><span class="mono muted">03690.HK</span></td><td class="tr-right">69.75</td><td class="tr-right up">+1.38%</td><td>双位数增长</td><td>经营利润率改善</td><td>消费复苏弹性</td><td>105–138 HKD</td></tr><tr><td><strong>小鹏汽车-W</strong><br/><span class="mono muted">09868.HK</span></td><td class="tr-right">37.00</td><td class="tr-right up">+2.61%</td><td>高增速</td><td>亏损持续收窄</td><td>AI智驾与机器人</td><td>50–80+ HKD</td></tr><tr><td><strong>阿里巴巴-W</strong><br/><span class="mono muted">09988.HK</span></td><td class="tr-right">81.60</td><td class="tr-right up">+0.87%</td><td>稳健回升</td><td>云利润率释放</td><td>AI云生态变现</td><td>189.00 HKD</td></tr></tbody></table></div>
+    </section>
+    <section id="sec-ai" data-section="ai" class="brief-section">
+      <div class="section-head"><h2 class="section-title">四、AI 产业与前沿动态 · 生态破局与模型安全</h2><span class="section-sub num">时间基准：截至北京时间 2026-12-31 18:00 · 国内外双轨追踪</span></div>
+      <div class="grid grid-4 num" style="margin-bottom:14px;"><div class="sheet sheet-tight" data-searchable><div class="card-meta">移动互联网流量</div><div style="font-size:20px;font-weight:700;margin-top:4px;color:var(--color-primary);">4187亿 GB</div><div class="muted" style="font-size:11px;margin-top:2px;">前11月同比增长16.7%</div></div><div class="sheet sheet-tight" data-searchable><div class="card-meta">A股算力概念</div><div style="font-size:20px;font-weight:700;margin-top:4px;color:var(--color-primary);">多点活跃</div><div class="muted" style="font-size:11px;margin-top:2px;">昇腾生态适配提速</div></div><div class="sheet sheet-tight" data-searchable><div class="card-meta">美股AI龙头</div><div style="font-size:20px;font-weight:700;margin-top:4px;color:var(--color-warn);">回调整理</div><div class="muted" style="font-size:11px;margin-top:2px;">英伟达Meta领跌</div></div><div class="sheet sheet-tight" data-searchable><div class="card-meta">具身智能预期</div><div style="font-size:20px;font-weight:700;margin-top:4px;">长期看好</div><div class="muted" style="font-size:11px;margin-top:2px;">人形机器人商业化提上日程</div></div></div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px;" class="no-print"><div class="pill-group" id="aiRegionBtns"><span class="card-meta" style="margin-right:2px;">追踪范围：</span><button data-ai="all" class="pill-btn active">全部动态</button><button data-ai="cn" class="pill-btn">国内 AI 生态</button><button data-ai="intl" class="pill-btn">海外 AI 前沿</button></div></div>
+      <div id="aiGrid" class="grid grid-2">
+        <div class="sheet sheet-tight" data-ai-col="cn" data-searchable><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 class="card-title">国内 AI 核心动态 · 政策、算力与具身智能</h3><span class="badge badge-up">国产替代与生态适配</span></div><table class="ledger"><thead><tr><th style="width:86px;">主题</th><th>核心进展与产业链含义</th></tr></thead><tbody><tr><td><span class="badge badge-primary">国产芯片</span></td><td style="line-height:1.6;"><strong>智谱等大模型企业密集推进华为昇腾芯片适配：</strong>业内消息指出国产AI企业正加速构建自主创新体系，抱团挑战英伟达CUDA生态壁垒。</td></tr><tr><td><span class="badge badge-neutral">大模型人才</span></td><td style="line-height:1.6;"><strong>DeepSeek研究员刘胜再发声：AI明年底强大到难以想象：</strong>顶尖AI研究员表示行业迭代速度极快，研发团队正全力投入华为等国产算力平台适配。</td></tr><tr><td><span class="badge badge-up">智能硬件</span></td><td style="line-height:1.6;"><strong>华为Mate XT三折叠屏升级HarmonyOS 7.0：</strong>系统新增三分屏窗口等高级功能，标志着高端折叠终端与AI交互深度融合。</td></tr><tr><td><span class="badge badge-neutral">游戏与AI</span></td><td style="line-height:1.6;"><strong>腾讯宣布部分海外引进游戏调整，聚焦核心自研AI矩阵：</strong>腾讯主动优化非核心项目，将优势资源集中于自主研发及大模型技术落地。</td></tr></tbody></table></div>
+        <div class="sheet sheet-tight" data-ai-col="intl" data-searchable><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><h3 class="card-title">海外 AI 前沿动态 · 监管、安全与商业检验</h3><span class="badge badge-warn">巨头竞争与监管风暴</span></div><table class="ledger"><thead><tr><th style="width:86px;">主题</th><th>核心进展与产业链含义</th></tr></thead><tbody><tr><td><span class="badge badge-warn">模型安全</span></td><td style="line-height:1.6;"><strong>马斯克旗下xAI因利用Anthropic模型训练Grok遭封禁：</strong>SpaceX相关员工被永久切断访问权限，引发业界对大模型训练数据合规与竞争边界的高度关注。</td></tr><tr><td><span class="badge badge-down">开源与战略</span></td><td style="line-height:1.6;"><strong>Meta内部AI高层表态与对外宣传现反差：</strong>公开宣扬开源大模型进展顺利的Meta，其首席AI官在内部对技术瓶颈及商业化挑战曾持更谨慎评估。</td></tr><tr><td><span class="badge badge-primary">机器人赛道</span></td><td style="line-height:1.6;"><strong>小鹏CEO预测人形机器人利润率将超越汽车：</strong>车企跨界具身智能成风，大模型与具身智能的结合被视为2027年最具爆发力的科技赛道。</td></tr><tr><td><span class="badge badge-warn">风险防范</span></td><td style="line-height:1.6;"><strong>网络安全专家警告：武器化AI将成为2027年最大威胁：</strong>早期投资人与安全机构指出，生成式AI在带来生产力提升的同时，也大幅降低了网络攻击门槛。</td></tr></tbody></table></div>
+      </div>
+    </section>
+    <section id="sec-global" data-section="global" class="brief-section">
+      <div class="section-head"><h2 class="section-title">五、全球重大政治与经济事件 · 跨年地缘与宏观盯盘</h2><span class="section-sub num">时间基准：截至北京时间 2026-12-31 18:00</span></div>
+      <div class="grid grid-12">
+        <div class="col-7 sheet sheet-tight" data-searchable><table class="ledger"><thead><tr><th style="width:94px;">宏观维度</th><th>核心事件与跨资产传导机制</th></tr></thead><tbody><tr><td><span class="badge badge-warn">地缘政治</span></td><td style="line-height:1.6;"><strong>美政坛高层对美联储独立性批评加剧：</strong>特朗普抨击美联储为美国经济‘最危险敌人’，要求大幅降息，引发市场对央行货币政策走向的广泛讨论。</td></tr><tr><td><span class="badge badge-down">大宗商品</span></td><td style="line-height:1.6;"><strong>原油与贵金属跨年前夕双双回落：</strong>布伦特原油跌2.61%收于$84.90，COMEX黄金跌0.97%报$3529.76，反映长假前多头获利了结情绪。</td></tr><tr><td><span class="badge badge-neutral">宏观经济</span></td><td style="line-height:1.6;"><strong>全球资产迎来2026年收官战：</strong>各大主流交易所交投清淡，机构投资者正评估2027年通胀黏性、地缘风险及AI泡沫的平衡点。</td></tr></tbody></table></div>
+        <div class="col-5 sheet sheet-tight" data-searchable><h3 class="card-title" style="margin-bottom:8px;">大宗商品关键点位与位置标尺</h3><div style="padding-bottom:12px;border-bottom:1px solid var(--color-border);">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;" class="num"><strong style="font-size:13px;">布伦特原油 (Brent)</strong><span><strong style="font-size:15px;">$84.90</strong> <span class="down" style="font-size:11.5px;font-weight:600;">-2.61%</span></span></div>
+          <div class="range-track"><div class="range-band" style="left:78.9%;width:13.3%;"></div><div class="range-dot" style="left:33.2%;"></div></div>
+          <div class="range-labels num"><span>55</span><span>年内峰值 $126–138</span><span>145</span></div>
+          <p class="card-meta" style="margin-top:5px;line-height:1.5;">跨年前夕需求预期走弱及多头平仓导致油价震荡下行。</p>
+        </div><div style="padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;" class="num"><strong style="font-size:13px;">COMEX黄金 (GC=F)</strong><span><strong style="font-size:15px;">$3,529.76</strong> <span class="down" style="font-size:11.5px;font-weight:600;">-0.97%</span></span></div>
+          <div class="range-track"><div class="range-band" style="left:92.7%;width:3.0%;"></div><div class="range-dot" style="left:18.9%;"></div></div>
+          <div class="range-labels num"><span>3000</span><span>历史高点 ~$5,600</span><span>5800</span></div>
+          <p class="card-meta" style="margin-top:5px;line-height:1.5;">美元指数走强及获利盘涌出压制黄金表现，但避险买盘依然坚实。</p>
+        </div></div>
+      </div>
+    </section>
+    <section id="sec-watch" data-section="watch" class="brief-section">
+      <div class="section-head"><h2 class="section-title">六、今日核心盯盘日程与风险提示（2026-12-31 星期四）</h2><span class="section-sub num" id="bjClockLabel">均已换算为北京时间（CST / UTC+8）</span></div>
+      <div class="grid grid-12">
+        <div class="col-7 sheet sheet-tight" data-searchable><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><h3 class="card-title">今日关键时间节点（按北京时间动态状态）</h3><span class="card-meta">依据本机/UTC+8 当前时刻标注</span></div><div id="timelineList"><div class="timeline-item" data-start="15" data-end="16"><div class="mono num" style="font-weight:700;font-size:12.5px;">15:00 今日已过</div><span class="badge status-upcoming tl-status">待开启</span><div style="font-size:12.5px;color:var(--color-secondary-ink);"><strong style="color:var(--color-foreground);">A股 2026 年收官收盘：</strong>上证指数收报3583.57点，全市场平稳跨年。</div></div><div class="timeline-item" data-start="16" data-end="17"><div class="mono num" style="font-weight:700;font-size:12.5px;">16:00 今日已过</div><span class="badge status-upcoming tl-status">待开启</span><div style="font-size:12.5px;color:var(--color-secondary-ink);"><strong style="color:var(--color-foreground);">港股 2026 年收盘与跨年结算：</strong>恒生指数收报22723.81点，科技板块交投平稳。</div></div><div class="timeline-item" data-start="20.5" data-end="22"><div class="mono num" style="font-weight:700;font-size:12.5px;color:var(--color-up);">20:30 今晚</div><span class="badge status-upcoming tl-status">待开启</span><div style="font-size:12.5px;color:var(--color-secondary-ink);"><strong style="color:var(--color-foreground);">欧美主要市场跨年夜盘前：</strong>关注欧洲主要股市缩时交易及美股盘前流动性变化。</div></div><div class="timeline-item" data-start="29" data-end="30"><div class="mono num" style="font-weight:700;font-size:12.5px;color:var(--color-up);">次日 05:00</div><span class="badge status-upcoming tl-status">待开启</span><div style="font-size:12.5px;color:var(--color-secondary-ink);"><strong style="color:var(--color-foreground);">美股 2026 年度最后交易日收盘：</strong>全面总结2026年全年美股表现与资产轮动格局。</div></div></div></div>
+        <div class="col-5 sheet sheet-tight" data-searchable><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;"><h3 class="card-title warn-text">今日风险核查清单</h3><span class="card-meta">可勾选标记已复核</span></div><div id="riskList"><label class="risk-item"><input type="checkbox" /><span><strong>1. 美联储政策路径与独立性争议风险：</strong>政治施压与通胀数据摇摆可能引发2027年初美债收益率再度冲高。</span></label><label class="risk-item"><input type="checkbox" /><span><strong>2. AI技术商业化变现不及预期风险：</strong>大模型高额资本开支与实际商业回报若出现错位，可能对科技股估值产生剧烈修正。</span></label><label class="risk-item"><input type="checkbox" /><span><strong>3. 地缘政治与供应链重构摩擦：</strong>全球科技与大宗商品供应链断裂风险，特别是在AI芯片与能源领域的合规制裁。</span></label><label class="risk-item"><input type="checkbox" /><span><strong>4. 跨年低流动性时段的尾部波动风险：</strong>假期期间交投清淡可能放大局部突发宏观或地缘消息对大类资产的冲击。</span></label></div></div>
+      </div>
+    </section>
+    <footer class="footer">
+      <p><strong>非投资建议声明（Disclaimer）：</strong>本看板所载行情、财报摘要、政策条款、AI 动态及机构观点均由云端自动检索自 截至北京时间 2026-12-31 18:00 的公开财经信源，仅作跨市场信息汇总与研究参考，不构成任何证券买卖建议、投资邀约或收益承诺。本文件为 <strong>100% 离线自包含版本</strong>（零外部 CDN 依赖）。市场有风险，决策请以交易所官方公告及持牌机构正式研报为准。</p>
+    </footer>
+  </main>
+  <script>
+(function () {
+      const usData = [{"sym": "NVDA", "name": "英伟达", "price": 136.96, "chg": -2.25, "note": "AI芯片链集体回调，市场消化高估值压力"}, {"sym": "MSFT", "name": "微软", "price": 462.94, "chg": 0.24, "note": "云与AI商业化进展稳健，逆市微涨"}, {"sym": "AAPL", "name": "苹果", "price": 340.1, "chg": -0.96, "note": "消费端需求指标受到谨慎情绪压制"}, {"sym": "GOOGL", "name": "Alphabet", "price": 281.71, "chg": -1.34, "note": "AI广告及搜索监管与竞争忧虑持续"}, {"sym": "META", "name": "Meta", "price": 706.37, "chg": -2.17, "note": "高层私下表态与开源战略引发市场审视"}, {"sym": "TSLA", "name": "特斯拉", "price": 385.01, "chg": 0.2, "note": "人形机器人业务前景获长期资金关注"}, {"sym": "MU", "name": "美光科技", "price": 700.81, "chg": -1.62, "note": "存储芯片板块跟随半导体板块走弱"}];
+      let usSort = 'chg';
+      let selectedSym = 'MU';
+      const usChart = document.getElementById('usTechChart');
+      const usNote = document.getElementById('usTechNote');
+
+      function renderUsChart() {
+        const sorted = [...usData].sort((a, b) => usSort === 'chg' ? a.chg - b.chg : b.price - a.price);
+        const maxAbs = Math.max(...sorted.map((d) => Math.abs(d.chg)));
+        usChart.innerHTML = sorted.map((d) => {
+          const w = Math.max(4, Math.round((Math.abs(d.chg) / maxAbs) * 100));
+          const sel = d.sym === selectedSym ? ' selected' : '';
+          return '<div class="bar-row num' + sel + '" data-sym="' + d.sym + '">' +
+            '<span><strong>' + d.name + '</strong> <span class="mono muted" style="font-size:11px;">' + d.sym + '</span></span>' +
+            '<span class="mono" style="text-align:right;font-size:12px;">$' + d.price.toFixed(2) + '</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + w + '%;"></div></div>' +
+            '<span class="down" style="text-align:right;font-weight:700;font-size:12px;">' + d.chg.toFixed(2) + '%</span>' +
+          '</div>';
+        }).join('');
+        usChart.querySelectorAll('.bar-row').forEach((row) => {
+          row.addEventListener('click', () => {
+            selectedSym = row.dataset.sym;
+            const item = usData.find((x) => x.sym === selectedSym);
+            usNote.innerHTML = '<strong>' + item.name + ' (' + item.sym + ') · $' + item.price.toFixed(2) + ' (' + item.chg.toFixed(2) + '%)：</strong>' + item.note;
+            renderUsChart();
+          });
+        });
+      }
+      renderUsChart();
+
+      document.querySelectorAll('#usSortBtns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#usSortBtns .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          usSort = btn.dataset.sort;
+          renderUsChart();
+        });
+      });
+
+      const sections = document.querySelectorAll('.brief-section');
+      document.querySelectorAll('#sectionNav .nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#sectionNav .nav-tab').forEach((t) => t.classList.toggle('active', t === tab));
+          const f = tab.dataset.filter;
+          sections.forEach((sec) => sec.classList.toggle('hidden', f !== 'all' && sec.dataset.section !== f));
+        });
+      });
+
+      const hkCards = document.querySelectorAll('.hk-card');
+      const hkCardsView = document.getElementById('hkCardsView');
+      const hkTableView = document.getElementById('hkTableView');
+      const hkViewToggle = document.getElementById('hkViewToggle');
+      let hkTableMode = false;
+      document.querySelectorAll('#hkFilterBtns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#hkFilterBtns .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const code = btn.dataset.hk;
+          if (hkTableMode) { hkTableMode = false; hkCardsView.classList.remove('hidden'); hkTableView.classList.add('hidden'); hkViewToggle.textContent = '切换：横向对比表格'; }
+          hkCards.forEach((c) => c.classList.toggle('hidden', code !== 'all' && c.dataset.hkCard !== code));
+        });
+      });
+      hkViewToggle.addEventListener('click', () => {
+        hkTableMode = !hkTableMode;
+        hkCardsView.classList.toggle('hidden', hkTableMode);
+        hkTableView.classList.toggle('hidden', !hkTableMode);
+        hkViewToggle.textContent = hkTableMode ? '切换：研报卡片视图' : '切换：横向对比表格';
+      });
+
+      const aiGrid = document.getElementById('aiGrid');
+      const aiCols = document.querySelectorAll('[data-ai-col]');
+      document.querySelectorAll('#aiRegionBtns .pill-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#aiRegionBtns .pill-btn').forEach((b) => b.classList.toggle('active', b === btn));
+          const region = btn.dataset.ai;
+          aiCols.forEach((col) => col.classList.toggle('hidden', region !== 'all' && col.dataset.aiCol !== region));
+          aiGrid.style.gridTemplateColumns = region === 'all' ? '' : '1fr';
+        });
+      });
+
+      const togglePoliciesBtn = document.getElementById('togglePoliciesBtn');
+      let policiesOpen = true;
+      togglePoliciesBtn.addEventListener('click', () => {
+        policiesOpen = !policiesOpen;
+        document.querySelectorAll('details.policy-item').forEach((d) => { d.open = policiesOpen; });
+        togglePoliciesBtn.textContent = policiesOpen ? '全部折叠' : '全部展开';
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const searchCount = document.getElementById('searchCount');
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const blocks = document.querySelectorAll('[data-searchable]');
+        let hits = 0;
+        blocks.forEach((el) => {
+          if (!q) { el.classList.remove('search-dim', 'search-hit'); return; }
+          const match = el.textContent.toLowerCase().includes(q);
+          if (match) hits++;
+          el.classList.toggle('search-dim', !match);
+          el.classList.toggle('search-hit', match);
+        });
+        searchCount.textContent = q ? ('命中 ' + hits + ' 处') : '';
+      });
+
+      const root = document.documentElement;
+      const colorToggle = document.getElementById('colorToggle');
+      const themeToggle = document.getElementById('themeToggle');
+      colorToggle.addEventListener('click', () => {
+        const intl = root.classList.toggle('intl-colors');
+        colorToggle.textContent = intl ? '绿涨红跌' : '红涨绿跌';
+      });
+      themeToggle.addEventListener('click', () => {
+        const dark = root.classList.toggle('dark');
+        themeToggle.textContent = dark ? '浅色晨报' : '深色终端';
+      });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.querySelectorAll('#riskList input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', () => cb.closest('.risk-item').classList.toggle('checked', cb.checked));
+      });
+
+      const now = new Date();
+      const bjDate = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+      const isToday = bjDate.getFullYear() === 2026 && (bjDate.getMonth() + 1) === 12 && bjDate.getDate() === 31;
+      const bjHour = bjDate.getHours() + bjDate.getMinutes() / 60;
+      const hh = String(bjDate.getHours()).padStart(2, '0');
+      const mm = String(bjDate.getMinutes()).padStart(2, '0');
+      if (isToday) document.getElementById('bjClockLabel').textContent = '北京时间当前：' + hh + ':' + mm + ' (UTC+8)';
+      document.querySelectorAll('#timelineList .timeline-item').forEach((item) => {
+        const start = parseFloat(item.dataset.start);
+        const end = parseFloat(item.dataset.end);
+        const badge = item.querySelector('.tl-status');
+        badge.classList.remove('status-upcoming', 'status-live', 'status-done');
+        if (isToday && bjHour >= end) { badge.textContent = '已结束'; badge.classList.add('status-done'); }
+        else if (isToday && bjHour >= start && bjHour < end) { badge.textContent = '进行中'; badge.classList.add('status-live'); }
+        else { badge.textContent = start >= 27 ? '核心焦点' : '待开启'; badge.classList.add('status-upcoming'); }
+      });
+    })();
+
+  </script>
+</body>
+</html>
