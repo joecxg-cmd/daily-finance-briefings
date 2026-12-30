@@ -1,0 +1,65 @@
+name: Daily Global Finance Briefing
+
+on:
+  schedule:
+    # 00:55 UTC = 08:55 Beijing Time (CST / UTC+8), every day
+    - cron: "55 0 * * *"
+  workflow_dispatch:
+    inputs:
+      send_email:
+        description: "Send briefing email after publishing"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-briefing-publish
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Generate daily briefing HTML
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-helium' }}
+        run: python scripts/generate_briefing.py
+
+      - name: Commit and push updated dashboard to docs/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            DATE_CST=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+            git commit -m "chore: publish daily briefing ${DATE_CST}"
+            git push
+          fi
+
+      - name: Send daily email summary
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.send_email != 'false' }}
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST || 'smtp.qq.com' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT || '465' }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SITE_BASE_URL: https://joecxg-cmd.github.io/daily-finance-briefings
+        run: python scripts/send_email.py

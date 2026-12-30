@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日全球财经早报 · 云端实时看板</title>
+  <style>
+    :root {
+      --bar-bg: #163A70;
+      --bar-fg: #FFFFFF;
+      --bar-muted: rgba(255, 255, 255, 0.78);
+      --bar-border: rgba(255, 255, 255, 0.22);
+      --bg: #F7F8FA;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); overflow: hidden; }
+    body {
+      display: flex; flex-direction: column;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .portal-bar {
+      height: 44px; flex: 0 0 44px;
+      background: var(--bar-bg); color: var(--bar-fg);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 0 16px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+      font-size: 12.5px;
+    }
+    .portal-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .portal-title {
+      font-family: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+      font-size: 15px; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap;
+    }
+    .portal-sub { font-size: 11px; color: var(--bar-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .portal-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .date-select {
+      height: 28px; max-width: 240px; padding: 0 8px;
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      border: 1px solid var(--bar-border); border-radius: 3px;
+      font-size: 12px; cursor: pointer; outline: none;
+    }
+    .date-select option { color: #0F172A; background: #FFFFFF; }
+    .portal-link {
+      height: 28px; padding: 0 10px; display: inline-flex; align-items: center;
+      color: #FFFFFF; text-decoration: none; font-size: 12px; font-weight: 500;
+      border: 1px solid var(--bar-border); border-radius: 3px; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .portal-link:hover { background: rgba(255, 255, 255, 0.18); }
+    .reader-frame { flex: 1 1 auto; width: 100%; border: none; background: var(--bg); }
+    @media (max-width: 680px) {
+      .portal-sub { display: none; }
+      .date-select { max-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="portal-bar">
+    <div class="portal-brand">
+      <span class="portal-title">每日全球财经早报 · 云端看板</span>
+      <span class="portal-sub" id="portalMeta">历史归档 · 每日北京时间 09:00 自动发布</span>
+    </div>
+    <div class="portal-actions">
+      <select id="dateSelect" class="date-select" aria-label="选择历史早报日期">
+        <option value="2026-12-30-briefing.html">2026-12-30（星期三）</option>
+      </select>
+      <a id="openFull" class="portal-link" href="2026-12-30-briefing.html" target="_blank" rel="noopener">全屏独立打开</a>
+      <a class="portal-link" href="https://github.com/joecxg-cmd/daily-finance-briefings" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+  <iframe id="reader" class="reader-frame" src="2026-12-30-briefing.html" title="每日全球财经早报看板内容"></iframe>
+  <script>
+    (function () {
+      const sel = document.getElementById('dateSelect');
+      const frame = document.getElementById('reader');
+      const openFull = document.getElementById('openFull');
+      const meta = document.getElementById('portalMeta');
+      function loadFile(file) {
+        if (!file) return;
+        frame.src = file;
+        openFull.href = file;
+      }
+      sel.addEventListener('change', (e) => loadFile(e.target.value));
+      fetch('manifest.json?t=' + Date.now())
+        .then((r) => r.ok ? r.json() : null)
+        .then((items) => {
+          if (!Array.isArray(items) || !items.length) return;
+          sel.innerHTML = items.map((it) =>
+            '<option value="' + it.file + '">' + it.date + (it.weekday ? '（' + it.weekday + '）' : '') + '</option>'
+          ).join('');
+          const first = items[0];
+          sel.value = first.file;
+          if (first.benchmark) meta.textContent = first.benchmark + ' · 共 ' + items.length + ' 期归档';
+          const req = new URLSearchParams(window.location.search).get('date');
+          const hit = req && items.find((x) => x.date === req);
+          if (hit) { sel.value = hit.file; loadFile(hit.file); }
+          else { loadFile(first.file); }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>
