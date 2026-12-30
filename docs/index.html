@@ -13,7 +13,7 @@
       --bg: #F7F8FA;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; height: 100%; background: var(--bg); overflow: hidden; }
+    html, body { margin: 0; padding: 0; height: 100vh; height: 100dvh; background: var(--bg); overflow: hidden; }
     body {
       display: flex; flex-direction: column;
       font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -49,8 +49,11 @@
     .portal-link:hover { background: rgba(255, 255, 255, 0.18); }
     .reader-frame { flex: 1 1 auto; width: 100%; border: none; background: var(--bg); }
     @media (max-width: 680px) {
-      .portal-sub { display: none; }
-      .date-select { max-width: 140px; }
+      .portal-bar { height: auto; min-height: 44px; flex: 0 0 auto; flex-wrap: wrap; gap: 6px; padding: 7px 10px; }
+      .portal-title { font-size: 14px; }
+      .portal-sub, .gh-link { display: none; }
+      .portal-actions { width: 100%; justify-content: space-between; }
+      .date-select { flex: 1 1 auto; max-width: none; }
     }
   </style>
 </head>
@@ -65,7 +68,7 @@
         <option value="2026-12-30-briefing.html">2026-12-30（星期三）</option>
       </select>
       <a id="openFull" class="portal-link" href="2026-12-30-briefing.html" target="_blank" rel="noopener">全屏独立打开</a>
-      <a class="portal-link" href="https://github.com/joecxg-cmd/daily-finance-briefings" target="_blank" rel="noopener">GitHub</a>
+      <a class="portal-link gh-link" href="https://github.com/joecxg-cmd/daily-finance-briefings" target="_blank" rel="noopener">GitHub</a>
     </div>
   </header>
   <iframe id="reader" class="reader-frame" src="2026-12-30-briefing.html" title="每日全球财经早报看板内容"></iframe>

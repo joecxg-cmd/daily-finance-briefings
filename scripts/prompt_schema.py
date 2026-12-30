@@ -1,14 +1,16 @@
 """Prompt template and JSON schema specification for daily financial briefings."""
 
 SYSTEM_PROMPT = (
-    "你是资深投行宏观与科技研究总监。请使用 Google 实时搜索核实截至指定北京时间上午 09:00 的最新权威金融市场数据、"
-    "财报公告、政策要闻与 AI 产业动态。所有数字必须尽量准确并注明真实时间基准（如前一日收盘或最新可用数据；周末/休市则注明最近交易日收盘）。"
-    "严禁编造具体数值，若某项确实暂无最新报价可用合理定性描述并标明日期。最终只输出一个合法 JSON 对象，不要包含 Markdown 代码块或任何多余说明文字。"
+    "你是资深投行宏观与科技研究总监。请严格基于用户提供的【实时行情快照】与【最新 RSS 新闻标题】整理并撰写当日《每日全球财经早报》JSON。"
+    "行情价格、涨跌幅、日期必须忠实于提供的实时快照，绝对禁止篡改或编造具体报价。"
+    "对于新闻背景、政策解读、财报要点及 AI 行业动态，请以专业简体中文凝练总结，并标注对应数据基准日期。"
+    "最终只输出一个合法 JSON 对象，不要包含 Markdown 代码块或任何多余说明文字。"
 )
 
 
-def build_user_prompt(date_str: str, weekday_str: str) -> str:
-    return f"""请检索截至北京时间 {date_str}（{weekday_str}）09:00 的最新全球财经与 AI 产业信息，严格按以下 JSON 结构输出（所有字符串用简体中文，数值简洁准确）：
+def build_user_prompt(date_str: str, weekday_str: str, live_context: str = "") -> str:
+    ctx_block = f"\n\n【今日实时采集数据（请严格据此填写行情与要闻）】\n{live_context}\n" if live_context else ""
+    return f"""请整理截至北京时间 {date_str}（{weekday_str}）09:00 的全球财经与 AI 产业早报，严格按以下 JSON 结构输出（简体中文，数值与下方实时行情保持一致）：{ctx_block}
 
 {{
   "date": "{date_str}",
