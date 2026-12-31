@@ -120,17 +120,23 @@
 
       const now = new Date();
       const bjDate = new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
-      const isToday = bjDate.getFullYear() === __YEAR__ && (bjDate.getMonth() + 1) === __MONTH__ && bjDate.getDate() === __DAY__;
+      const bjDayNum = bjDate.getFullYear() * 10000 + (bjDate.getMonth() + 1) * 100 + bjDate.getDate();
+      const targetDayNum = __YEAR__ * 10000 + __MONTH__ * 100 + __DAY__;
+      const isToday = bjDayNum === targetDayNum;
+      const isPast = bjDayNum > targetDayNum;
       const bjHour = bjDate.getHours() + bjDate.getMinutes() / 60;
       const hh = String(bjDate.getHours()).padStart(2, '0');
       const mm = String(bjDate.getMinutes()).padStart(2, '0');
-      if (isToday) document.getElementById('bjClockLabel').textContent = '北京时间当前：' + hh + ':' + mm + ' (UTC+8)';
+      const clockEl = document.getElementById('bjClockLabel');
+      if (isToday) clockEl.textContent = '北京时间当前：' + hh + ':' + mm + ' (UTC+8)';
+      else if (isPast) clockEl.textContent = '历史归档 · ' + __YEAR__ + '-' + String(__MONTH__).padStart(2, '0') + '-' + String(__DAY__).padStart(2, '0');
       document.querySelectorAll('#timelineList .timeline-item').forEach((item) => {
         const start = parseFloat(item.dataset.start);
         const end = parseFloat(item.dataset.end);
         const badge = item.querySelector('.tl-status');
         badge.classList.remove('status-upcoming', 'status-live', 'status-done');
-        if (isToday && bjHour >= end) { badge.textContent = '已结束'; badge.classList.add('status-done'); }
+        if (isPast) { badge.textContent = '已归档'; badge.classList.add('status-done'); }
+        else if (isToday && bjHour >= end) { badge.textContent = '已结束'; badge.classList.add('status-done'); }
         else if (isToday && bjHour >= start && bjHour < end) { badge.textContent = '进行中'; badge.classList.add('status-live'); }
         else { badge.textContent = start >= 27 ? '核心焦点' : '待开启'; badge.classList.add('status-upcoming'); }
       });

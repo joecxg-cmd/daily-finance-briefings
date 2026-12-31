@@ -63,6 +63,19 @@ def generate_with_free_gemini(date_str: str, weekday_str: str, live_context: str
     raise RuntimeError(f"All Free-Tier Gemini models failed: {last_err}")
 
 
+def resolve_target_date(now_bj: dt.datetime, edition: str, explicit_date: str | None) -> tuple[str, str]:
+    if explicit_date:
+        date_str = explicit_date
+    elif edition == "evening" and now_bj.hour < 12:
+        prev_day = (now_bj - dt.timedelta(days=1)).strftime("%Y-%m-%d")
+        print(f"[info] Delayed evening run after midnight ({now_bj.strftime('%H:%M')} CST); attributing to previous day {prev_day}.")
+        date_str = prev_day
+    else:
+        date_str = now_bj.strftime("%Y-%m-%d")
+    weekday_str = WEEKDAYS_ZH[dt.date.fromisoformat(date_str).weekday()]
+    return date_str, weekday_str
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate daily finance briefing HTML.")
     parser.add_argument("--sample-json", type=pathlib.Path, help="Render from local JSON instead of fetching.")
@@ -70,12 +83,20 @@ def main() -> int:
     parser.add_argument("--out", type=pathlib.Path, help="Optional output HTML path (disables archive update).")
     parser.add_argument("--date", type=str, help="Override Beijing date YYYY-MM-DD.")
     parser.add_argument("--edition", choices=["auto", "morning", "evening"], default=os.getenv("BRIEFING_EDITION", "auto"))
+    parser.add_argument("--skip-if-exists", action="store_true", help="Exit 0 without overwriting if target edition HTML already exists.")
     args = parser.parse_args()
 
     now_bj = dt.datetime.now(CST)
-    date_str = args.date or now_bj.strftime("%Y-%m-%d")
-    weekday_str = WEEKDAYS_ZH[dt.date.fromisoformat(date_str).weekday()]
     edition = ("evening" if now_bj.hour >= 14 else "morning") if args.edition == "auto" else args.edition
+    date_str, weekday_str = resolve_target_date(now_bj, edition, args.date)
+    filename = f"{date_str}-evening.html" if edition == "evening" else f"{date_str}-briefing.html"
+    docs_dir = pathlib.Path(__file__).resolve().parent.parent / "docs"
+    stale_email = docs_dir / "latest-email.json"
+    if args.out is None and stale_email.exists():
+        stale_email.unlink(missing_ok=True)
+    if args.skip_if_exists and args.out is None and (docs_dir / filename).exists():
+        print(f"[skip] {filename} already exists; skipping duplicate scheduled run.")
+        return 0
 
     if args.sample_json:
         data = json.loads(args.sample_json.read_text(encoding="utf-8"))
@@ -84,7 +105,7 @@ def main() -> int:
         data.setdefault("weekday", weekday_str)
     else:
         bundle = collect_all()
-        print(f"[info] Collected {len(bundle.get('quotes', {}))} quotes and {sum(len(v) for v in bundle.get('news', {}).values())} news items (edition={edition}).")
+        print(f"[info] Collected {len(bundle.get('quotes', {}))} quotes and {sum(len(v) for v in bundle.get('news', {}).values())} news items (edition={edition}, date={date_str}).")
         if args.fallback_only:
             data = build_fallback_json(date_str, weekday_str, bundle, edition=edition)
         else:
@@ -95,8 +116,12 @@ def main() -> int:
                 print(f"[warn] Falling back to deterministic builder: {exc}", file=sys.stderr)
                 data = build_fallback_json(date_str, weekday_str, bundle, edition=edition)
 
+    generated_at = now_bj.strftime("%Y-%m-%d %H:%M")
+    data["generated_at"] = generated_at
+    data["benchmark"] = f"实际更新：北京时间 {generated_at}"
+
     out_file = write_outputs(data, out_path=args.out, update_archive=(args.out is None))
-    print(f"[ok] Generated briefing: {out_file} (archive_updated={args.out is None})")
+    print(f"[ok] Generated briefing: {out_file} (archive_updated={args.out is None}, benchmark={data['benchmark']})")
     return 0
 
 

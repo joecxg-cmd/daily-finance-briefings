@@ -2,10 +2,13 @@ name: Daily Global Finance Briefing
 
 on:
   schedule:
-    # 00:55 UTC = 08:55 Beijing Time (CST / UTC+8) -> Morning Edition (早报)
-    - cron: "55 0 * * *"
-    # 09:55 UTC = 17:55 Beijing Time (CST / UTC+8) -> Evening Edition (晚报)
-    - cron: "55 9 * * *"
+    # Off-peak odd-minute primary + backup schedules (UTC -> CST/UTC+8)
+    # Morning Edition (早报): 08:23 CST primary + 09:07 CST backup
+    - cron: "23 0 * * *"
+    - cron: "7 1 * * *"
+    # Evening Edition (晚报): 17:23 CST primary + 18:07 CST backup
+    - cron: "23 9 * * *"
+    - cron: "7 10 * * *"
   workflow_dispatch:
     inputs:
       edition:
@@ -48,9 +51,9 @@ jobs:
       - name: Determine edition
         id: ed
         run: |
-          if [ "${{ github.event.schedule }}" = "55 9 * * *" ]; then
+          if [ "${{ github.event.schedule }}" = "23 9 * * *" ] || [ "${{ github.event.schedule }}" = "7 10 * * *" ]; then
             EDITION="evening"
-          elif [ "${{ github.event.schedule }}" = "55 0 * * *" ]; then
+          elif [ "${{ github.event.schedule }}" = "23 0 * * *" ] || [ "${{ github.event.schedule }}" = "7 1 * * *" ]; then
             EDITION="morning"
           else
             EDITION="${{ github.event.inputs.edition || 'auto' }}"
@@ -63,7 +66,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-3.5-flash-lite' }}
           BRIEFING_EDITION: ${{ steps.ed.outputs.edition }}
-        run: python scripts/generate_briefing.py --edition "${BRIEFING_EDITION}"
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            EXTRA_ARGS="--skip-if-exists"
+          fi
+          python scripts/generate_briefing.py --edition "${BRIEFING_EDITION}" ${EXTRA_ARGS}
 
       - name: Commit and push updated dashboard to docs/
         run: |
