@@ -1,6 +1,15 @@
 [
   {
     "date": "2026-12-31",
+    "edition": "evening",
+    "edition_label": "晚报",
+    "weekday": "星期四",
+    "file": "2026-12-31-evening.html",
+    "headline": "全球资本市场跨年承压回落，美股集体收跌、大宗商品与黄金携手走强",
+    "benchmark": "实际更新：北京时间 2027-01-01 01:48"
+  },
+  {
+    "date": "2026-12-31",
     "edition": "morning",
     "edition_label": "早报",
     "weekday": "星期四",
