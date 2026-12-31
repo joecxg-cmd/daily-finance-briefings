@@ -1,5 +1,14 @@
 [
   {
+    "date": "2026-12-31",
+    "edition": "morning",
+    "edition_label": "早报",
+    "weekday": "星期四",
+    "file": "2026-12-31-briefing.html",
+    "headline": "全球金融市场岁末震荡下行：美股科技股集体承压，A股微幅分化跨年交投偏谨慎",
+    "benchmark": "实际更新：北京时间 2026-12-31 09:45"
+  },
+  {
     "date": "2026-12-30",
     "edition": "evening",
     "edition_label": "晚报",
