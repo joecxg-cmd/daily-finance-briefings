@@ -1,6 +1,15 @@
 [
   {
     "date": "2027-01-01",
+    "edition": "evening",
+    "edition_label": "晚报",
+    "weekday": "星期五",
+    "file": "2027-01-01-evening.html",
+    "headline": "A股年终收官红盘报收，全球跨年交易关注中东局势与能源通胀压力",
+    "benchmark": "实际更新：北京时间 2027-01-02 01:36"
+  },
+  {
+    "date": "2027-01-01",
     "edition": "morning",
     "edition_label": "早报",
     "weekday": "星期五",
