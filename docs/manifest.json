@@ -1,5 +1,14 @@
 [
   {
+    "date": "2027-01-01",
+    "edition": "morning",
+    "edition_label": "早报",
+    "weekday": "星期五",
+    "file": "2027-01-01-briefing.html",
+    "headline": "跨年行情收官：全球股指承压，AI算力与能源短缺引发宏观避险",
+    "benchmark": "实际更新：北京时间 2027-01-01 15:09"
+  },
+  {
     "date": "2026-12-31",
     "edition": "evening",
     "edition_label": "晚报",
