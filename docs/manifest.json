@@ -1,5 +1,14 @@
 [
   {
+    "date": "2027-01-02",
+    "edition": "morning",
+    "edition_label": "早报",
+    "weekday": "星期六",
+    "file": "2027-01-02-briefing.html",
+    "headline": "跨年夜地缘突发推升油金避险，美股科技股承压而国产AI算力链迎突破",
+    "benchmark": "实际更新：北京时间 2027-01-02 15:39"
+  },
+  {
     "date": "2027-01-01",
     "edition": "evening",
     "edition_label": "晚报",
